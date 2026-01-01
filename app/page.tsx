@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect } from 'react';
 import { useAppStore } from './types';
@@ -47,13 +46,12 @@ const ProductList = () => {
 
 // 7. 主客户端组件
 export default function HomePage() {
-  const isAdminLoggedIn = useAppStore((state) => state.isAdminLoggedIn);
   const loadProductsFromUrl = useAppStore((state) => state.loadProductsFromUrl);
   const productsLoadedFromExternal = useAppStore((state) => state.productsLoadedFromExternal);
 
   useEffect(() => {
-    // Only load from external source if not already loaded and not admin
-    if (!productsLoadedFromExternal && !isAdminLoggedIn) {
+    // Load from external source if not already loaded
+    if (!productsLoadedFromExternal) {
       // You can configure this URL to point to your hosted products.json file
       const productsUrl = process.env.NEXT_PUBLIC_PRODUCTS_URL || '/products.json';
       
@@ -61,24 +59,13 @@ export default function HomePage() {
         console.log('Failed to load external products, using local data:', error.message);
       });
     }
-  }, [loadProductsFromUrl, productsLoadedFromExternal, isAdminLoggedIn]);
+  }, [loadProductsFromUrl, productsLoadedFromExternal]);
 
   return (
     <div className="min-h-screen bg-gray-100">
       <header className="bg-white shadow">
-        <div className="max-w-7xl mx-auto py-6 px-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto py-6 px-4">
           <h1 className="text-3xl font-bold text-gray-900">科技产品展示平台</h1>
-          <nav>
-            {isAdminLoggedIn ? (
-              <Link href="/admin" className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
-                管理员面板
-              </Link>
-            ) : (
-              <Link href="/login" className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
-                管理员登录
-              </Link>
-            )}
-          </nav>
         </div>
       </header>
       <main>
@@ -88,7 +75,7 @@ export default function HomePage() {
       <footer className="bg-gray-800 text-white py-8 mt-12">
         <div className="max-w-6xl mx-auto text-center">
           <p>© 2025 产品展示平台. 版权所有.</p>
-          <p className="mt-2 text-gray-400">本页面为前端演示，所有数据保存在浏览器本地。</p>
+          <p className="mt-2 text-gray-400">产品数据从服务器自动加载。</p>
         </div>
       </footer>
     </div>

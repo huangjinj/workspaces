@@ -11,15 +11,10 @@ interface Product {
 
 // 2. 定义Store状态类型
 interface AppState {
-  isAdminLoggedIn: boolean;
   products: Product[];
   isLoadingProducts: boolean;
   productsLoadedFromExternal: boolean;
-  login: (email: string, password: string) => boolean;
-  logout: () => void;
-  updateProduct: (id: number, updates: Partial<Product>) => void;
   loadProductsFromUrl: (url: string) => Promise<void>;
-  exportProducts: () => string;
 }
 
 // 3. 创建持久化Store
@@ -34,21 +29,6 @@ const useAppStore = create<AppState>()(
       ],
       isLoadingProducts: false,
       productsLoadedFromExternal: false,
-      login: (email: string, password: string) => {
-        const isValid = email === 'admin@company.com' && password === 'admin123';
-        if (isValid) {
-          set({ isAdminLoggedIn: true });
-        }
-        return isValid;
-      },
-      logout: () => set({ isAdminLoggedIn: false }),
-      updateProduct: (id: number, updates: Partial<Product>) => {
-        set((state) => ({
-          products: state.products.map((product) =>
-            product.id === id ? { ...product, ...updates } : product
-          ),
-        }));
-      },
       loadProductsFromUrl: async (url: string) => {
         set({ isLoadingProducts: true });
         try {
@@ -77,17 +57,11 @@ const useAppStore = create<AppState>()(
           throw error;
         }
       },
-      exportProducts: () => {
-        const products = get().products;
-        return JSON.stringify(products, null, 2);
-      },
     }),
     {
       name: 'app-storage',
-      // Only persist certain state, not the external loading flags
+      // Only persist external loading state
       partialize: (state) => ({
-        isAdminLoggedIn: state.isAdminLoggedIn,
-        products: state.productsLoadedFromExternal ? [] : state.products, // Don't persist external products
         productsLoadedFromExternal: state.productsLoadedFromExternal,
       }),
     }
