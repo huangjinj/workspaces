@@ -1,0 +1,19 @@
+{
+  "common": {
+    "companyIntro": {
+      "title": "我们打造优雅产品",
+      "description": "我们为全球用户设计并交付高质量的软件。"
+    },
+    "header": {
+      "siteTitle": "科技产品展示平台"
+    },
+    "footer": {
+      "copyright": "© 2025 产品展示平台. 版权所有.",
+      "note": "产品数据从服务器自动加载。"
+    }
+  },
+  "product": {
+    "priceLabel": "价格",
+    "buyButton": "立即购买"
+  }
+}

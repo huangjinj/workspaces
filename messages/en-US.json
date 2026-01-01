@@ -1,0 +1,19 @@
+{
+  "common": {
+    "companyIntro": {
+      "title": "We build beautiful products",
+      "description": "We design and ship high-quality software for users all over the world."
+    },
+    "header": {
+      "siteTitle": "Tech Product Showcase"
+    },
+    "footer": {
+      "copyright": "© 2025 Product Showcase. All rights reserved.",
+      "note": "Product data auto-loaded from server."
+    }
+  },
+  "product": {
+    "priceLabel": "Price",
+    "buyButton": "Buy now"
+  }
+}
