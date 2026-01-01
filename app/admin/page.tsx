@@ -114,9 +114,9 @@ const AdminPanel = () => {
                         <Image
                           src={editForm.imageUrl}
                           alt="Preview"
-                          width={100}
-                          height={100}
-                          className="mt-2 rounded-md"
+                          width={400}
+                          height={192}
+                          className="mt-2 w-full h-full object-cover rounded-md"
                         />
                       )}
                     </div>
@@ -141,9 +141,9 @@ const AdminPanel = () => {
                       <Image
                         src={product.imageUrl}
                         alt={product.name}
-                        width={80}
-                        height={80}
-                        className="rounded-md"
+                        width={400}
+                        height={192}
+                        className="w-full h-full object-cover rounded-md"
                       />
                       <div>
                         <h3 className="text-lg font-semibold">{product.name}</h3>

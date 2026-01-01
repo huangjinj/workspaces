@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAppStore } from './types';
 import { Product } from './types';
 
@@ -30,7 +31,7 @@ const ProductList = () => {
           {products.map((product) => (
             <div key={product.id} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
               <div className="h-48 overflow-hidden">
-                <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" width="400" height="192" />
+                <Image src={product.imageUrl} alt={product.name} width={400} height={192} className="w-full h-full object-cover" />
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-semibold text-gray-800 mb-2">{product.name}</h3>
