@@ -1,65 +1,10 @@
 'use client';
 
-import { ChangeEvent, FormEvent, useState, useRef } from 'react';
+import Link from 'next/link';
 import { useAppStore } from './types';
 import { Product } from './types';
 
-
-// 4. 登录表单组件
-const LoginForm = () => {
-  const login = useAppStore((state) => state.login);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setError('');
-    const success = login(email, password);
-    if (!success) {
-      setError('邮箱或密码错误，请重试。');
-    }
-  };
-
-  return (
-    <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">管理员登录</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="admin@company.com"
-            required
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">密码</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="admin123"
-            required
-          />
-        </div>
-        {error && <p className="text-red-500 text-sm">{error}</p>}
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-        >
-          登录
-        </button>
-      </form>
-    </div>
-  );
-};
-
-// 5. 公司介绍模块
+// 4. 公司介绍模块
 const CompanyIntro = () => {
   return (
     <section className="py-12 px-4 bg-gradient-to-r from-blue-50 to-indigo-50">
@@ -99,115 +44,31 @@ const ProductList = () => {
   );
 };
 
-// 7. 管理员编辑面板组件
-const AdminPanel = () => {
-  const products = useAppStore((state) => state.products);
-  const updateProduct = useAppStore((state) => state.updateProduct);
-  const logout = useAppStore((state) => state.logout);
-  const fileInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-
-  const handleInputChange = (id: number, field: keyof Product, value: string | number) => {
-    updateProduct(id, { [field]: value });
-  };
-
-  const handleImageUpload = (id: number, event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const imageUrl = e.target?.result as string;
-        updateProduct(id, { imageUrl });
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const triggerFileInput = (index: number) => {
-    fileInputRefs.current[index]?.click();
-  };
-
-  return (
-    <section className="py-12 px-4 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h2 className="text-3xl font-bold text-gray-800">产品管理面板</h2>
-          <button
-            onClick={logout}
-            className="bg-red-500 text-white py-2 px-6 rounded-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
-          >
-            退出登录
-          </button>
-        </div>
-        <div className="space-y-8"> 
-          {products.map((product, index) => (
-            <div key={product.id} className="bg-white p-6 rounded-xl shadow-md">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-1">
-                  <div className="h-64 w-full overflow-hidden rounded-lg border border-gray-200">
-                    <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" width="400" height="256" />
-                  </div>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    ref={(el) => { fileInputRefs.current[index] = el; }}
-                    onChange={(e) => handleImageUpload(product.id, e)}
-                    className="hidden"
-                  />
-                  <button
-                    onClick={() => triggerFileInput(index)}
-                    className="w-full mt-4 bg-gray-200 text-gray-800 py-2 rounded-md hover:bg-gray-300"
-                  >
-                    更换图片
-                  </button>
-                </div>
-                <div className="lg:col-span-2 space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">产品名称</label>
-                    <input
-                      type="text"
-                      value={product.name}
-                      onChange={(e) => handleInputChange(product.id, 'name', e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">价格 (¥)</label>
-                    <input
-                      type="number"
-                      value={product.price}
-                      onChange={(e) => handleInputChange(product.id, 'price', parseFloat(e.target.value) || 0)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
-                  </div>
-                  <div className="pt-4 border-t border-gray-200">
-                    <p className="text-sm text-gray-500">产品ID: {product.id}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// 8. 主客户端组件
+// 7. 主客户端组件
 export default function HomePage() {
   const isAdminLoggedIn = useAppStore((state) => state.isAdminLoggedIn);
 
   return (
     <div className="min-h-screen bg-gray-100">
       <header className="bg-white shadow">
-        <div className="max-w-7xl mx-auto py-6 px-4">
+        <div className="max-w-7xl mx-auto py-6 px-4 flex justify-between items-center">
           <h1 className="text-3xl font-bold text-gray-900">科技产品展示平台</h1>
+          <nav>
+            {isAdminLoggedIn ? (
+              <Link href="/admin" className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                管理员面板
+              </Link>
+            ) : (
+              <Link href="/login" className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                管理员登录
+              </Link>
+            )}
+          </nav>
         </div>
       </header>
       <main>
-        {!isAdminLoggedIn && <LoginForm />}
         <CompanyIntro />
         <ProductList />
-        {isAdminLoggedIn && <AdminPanel />}
       </main>
       <footer className="bg-gray-800 text-white py-8 mt-12">
         <div className="max-w-6xl mx-auto text-center">
