@@ -1,57 +1,9 @@
 'use client';
 
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 import { ChangeEvent, FormEvent, useState, useRef } from 'react';
+import { useAppStore } from './types';
+import { Product } from './types';
 
-// 1. 定义产品类型
-interface Product {
-  id: number;
-  name: string;
-  price: number;
-  imageUrl: string;
-}
-
-// 2. 定义Store状态类型
-interface AppState {
-  isAdminLoggedIn: boolean;
-  products: Product[];
-  login: (email: string, password: string) => boolean;
-  logout: () => void;
-  updateProduct: (id: number, updates: Partial<Product>) => void;
-}
-
-// 3. 创建持久化Store
-const useAppStore = create<AppState>()(
-  persist(
-    (set, get) => ({
-      isAdminLoggedIn: false,
-      products: [
-        { id: 1, name: '高性能笔记本电脑', price: 8999, imageUrl: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400' },
-        { id: 2, name: '无线蓝牙耳机', price: 699, imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400' },
-        { id: 3, name: '智能手表', price: 2499, imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400' },
-      ],
-      login: (email: string, password: string) => {
-        const isValid = email === 'admin@company.com' && password === 'admin123';
-        if (isValid) {
-          set({ isAdminLoggedIn: true });
-        }
-        return isValid;
-      },
-      logout: () => set({ isAdminLoggedIn: false }),
-      updateProduct: (id: number, updates: Partial<Product>) => {
-        set((state) => ({
-          products: state.products.map((product) =>
-            product.id === id ? { ...product, ...updates } : product
-          ),
-        }));
-      },
-    }),
-    {
-      name: 'app-storage',
-    }
-  )
-);
 
 // 4. 登录表单组件
 const LoginForm = () => {
@@ -133,7 +85,7 @@ const ProductList = () => {
           {products.map((product) => (
             <div key={product.id} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
               <div className="h-48 overflow-hidden">
-                <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
+                <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" width="400" height="192" />
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-semibold text-gray-800 mb-2">{product.name}</h3>
@@ -186,13 +138,13 @@ const AdminPanel = () => {
             退出登录
           </button>
         </div>
-        <div className="space-y-8">
+        <div className="space-y-8"> 
           {products.map((product, index) => (
             <div key={product.id} className="bg-white p-6 rounded-xl shadow-md">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-1">
                   <div className="h-64 w-full overflow-hidden rounded-lg border border-gray-200">
-                    <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
+                    <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" width="400" height="256" />
                   </div>
                   <input
                     type="file"
@@ -259,7 +211,7 @@ export default function HomePage() {
       </main>
       <footer className="bg-gray-800 text-white py-8 mt-12">
         <div className="max-w-6xl mx-auto text-center">
-          <p>© 2023 科技产品展示平台. 版权所有.</p>
+          <p>© 2025 产品展示平台. 版权所有.</p>
           <p className="mt-2 text-gray-400">本页面为前端演示，所有数据保存在浏览器本地。</p>
         </div>
       </footer>
