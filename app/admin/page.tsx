@@ -6,7 +6,7 @@ import { useAppStore } from '../types';
 import Image from 'next/image';
 
 const AdminPanel = () => {
-  const { isAdminLoggedIn, products, updateProduct, logout } = useAppStore();
+  const { isAdminLoggedIn, products, updateProduct, logout, exportProducts } = useAppStore();
   const router = useRouter();
   const [editingProduct, setEditingProduct] = useState<number | null>(null);
   const [editForm, setEditForm] = useState({
@@ -14,6 +14,7 @@ const AdminPanel = () => {
     price: '',
     imageUrl: '',
   });
+  const [exportMessage, setExportMessage] = useState('');
 
   useEffect(() => {
     if (!isAdminLoggedIn) {
@@ -65,11 +66,25 @@ const AdminPanel = () => {
     router.push('/');
   };
 
+  const handleExport = () => {
+    const data = exportProducts();
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'products.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setExportMessage('产品数据已成功导出！请查看下载文件夹。');
+    setTimeout(() => setExportMessage(''), 5000);
+  };
+
   return (
     <div className="min-h-screen bg-gray-100 p-6">
       <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-3xl font-bold text-gray-800">管理员面板</h1>
+        <div className="flex justify-end items-center mb-6">
           <button
             onClick={handleLogout}
             className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700"
@@ -77,6 +92,27 @@ const AdminPanel = () => {
             登出
           </button>
         </div>
+        {exportMessage && (
+          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6">
+            {exportMessage}
+          </div>
+        )}
+        
+        {/* Prominent Export Section */}
+        <div className="bg-gradient-to-r from-blue-50 to-green-50 border-2 border-blue-200 rounded-xl p-6 mb-6 shadow-lg">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">📤 数据导出工具</h2>
+            <p className="text-gray-600 mb-6">将当前产品数据导出为 JSON 文件，用于发布到服务器</p>
+            <button
+              onClick={handleExport}
+              className="bg-gradient-to-r from-green-500 to-green-600 text-white px-10 py-5 rounded-xl hover:from-green-600 hover:to-green-700 font-bold text-2xl shadow-2xl border-4 border-green-400 transform hover:scale-105 transition-all duration-200 animate-pulse"
+            >
+              🚀 立即导出产品数据
+            </button>
+            <p className="text-sm text-gray-500 mt-4">文件将自动下载为 products.json</p>
+          </div>
+        </div>
+        
         <div className="bg-white rounded-lg shadow-md p-6">
           <h2 className="text-2xl font-semibold mb-4">产品管理</h2>
           <div className="space-y-4">

@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { useEffect } from 'react';
 import { useAppStore } from './types';
-import { Product } from './types';
 
 // 4. 公司介绍模块
 const CompanyIntro = () => {
@@ -48,6 +48,20 @@ const ProductList = () => {
 // 7. 主客户端组件
 export default function HomePage() {
   const isAdminLoggedIn = useAppStore((state) => state.isAdminLoggedIn);
+  const loadProductsFromUrl = useAppStore((state) => state.loadProductsFromUrl);
+  const productsLoadedFromExternal = useAppStore((state) => state.productsLoadedFromExternal);
+
+  useEffect(() => {
+    // Only load from external source if not already loaded and not admin
+    if (!productsLoadedFromExternal && !isAdminLoggedIn) {
+      // You can configure this URL to point to your hosted products.json file
+      const productsUrl = process.env.NEXT_PUBLIC_PRODUCTS_URL || '/products.json';
+      
+      loadProductsFromUrl(productsUrl).catch((error) => {
+        console.log('Failed to load external products, using local data:', error.message);
+      });
+    }
+  }, [loadProductsFromUrl, productsLoadedFromExternal, isAdminLoggedIn]);
 
   return (
     <div className="min-h-screen bg-gray-100">
