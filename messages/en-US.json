@@ -10,6 +10,9 @@
     "footer": {
       "copyright": "© 2025 Product Showcase. All rights reserved.",
       "note": "Product data auto-loaded from server."
+    },
+    "product": {
+      "productTitle": "Our Products"
     }
   },
   "product": {

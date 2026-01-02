@@ -10,6 +10,9 @@
     "footer": {
       "copyright": "© 2025 产品展示平台. 版权所有.",
       "note": "产品数据从服务器自动加载。"
+    },
+    "product": {
+      "productTitle": "我们的产品"
     }
   },
   "product": {
