@@ -5,7 +5,7 @@ This application loads product information from external JSON files. Products ar
 ## How It Works
 
 ### For Content Managers
-- Edit the localized `public/locales/<locale>/product.json` files directly (e.g. `public/locales/en-US/product.json`, `public/locales/zh-CN/product.json`) 
+- Edit the `messages/<locale>.json` files directly (e.g. `messages/en-US.json`, `messages/zh-CN.json`) 
 - Include product images as URLs or base64 data URLs
 - Publish the JSON file to any web server
 - Users automatically load the latest data
@@ -18,17 +18,24 @@ This application loads product information from external JSON files. Products ar
 ## Setup Instructions
 
 ### 1. Edit Products Locally
-Edit the localized `public/locales/<locale>/product.json` files (e.g. `public/locales/en-US/product.json`) and place images in `public/images/`:
+Edit the per-locale `messages/<locale>.json` files (e.g. `messages/en-US.json`) and place images in `public/images/`:
 
 ```json
-[
-  {
-    "id": 1,
-    "name": "Product Name",
-    "price": 999,
-    "imageUrl": "/images/product-image.jpg"
-  }
-]
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Product Name",
+      "price": 999,
+      "imageUrl": "/images/product-image.jpg"
+    }
+  ],
+  "product": {
+    "priceLabel": "Price",
+    "buyButton": "Buy now"
+  },
+  "common": { /* ... */ }
+}
 ```
 
 **Image Setup:**

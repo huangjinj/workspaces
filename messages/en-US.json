@@ -18,5 +18,25 @@
   "product": {
     "priceLabel": "Price",
     "buyButton": "Buy now"
-  }
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "High-performance Laptop",
+      "price": 8999,
+      "imageUrl": "/images/1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Wireless Bluetooth Headphones",
+      "price": 699,
+      "imageUrl": "/images/2.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Smart Watch",
+      "price": 2499,
+      "imageUrl": "/images/3.jpg"
+    }
+  ]
 }
