@@ -9,7 +9,15 @@
     },
     "footer": {
       "copyright": "© 2025 Product Showcase. All rights reserved.",
-      "note": "Product data auto-loaded from server."
+      "note": "Product data auto-loaded from server.",
+      "contact": {
+        "emailLabel": "Email",
+        "email": "support@productshowcase.com",
+        "phoneLabel": "Phone",
+        "phone": "+1-800-123-4567",
+        "webChatLabel": "WebChat",
+        "webChatAlt": "WeChat contact QR code"
+      }
     },
     "product": {
       "productTitle": "Our Products"
@@ -24,19 +32,49 @@
       "id": 1,
       "name": "High-performance Laptop",
       "price": 8999,
-      "imageUrl": "/images/1.jpg"
+      "imageUrl": "/images/1.jpg",
+      "manufacturer": "Vertex Tech",
+      "material": "Aluminum",
+      "style": "Sleek",
+      "specs": {
+        "cpu": "8-core 3.2GHz",
+        "ram": "16GB",
+        "storage": "512GB SSD"
+      },
+      "colors": ["Space Gray", "Silver"],
+      "sizes": ["13-inch", "15-inch"]
     },
     {
       "id": 2,
       "name": "Wireless Bluetooth Headphones",
       "price": 699,
-      "imageUrl": "/images/2.jpg"
+      "imageUrl": "/images/2.jpg",
+      "manufacturer": "AudioPro",
+      "material": "Plastic/Leather",
+      "functionality": "Noise-canceling",
+      "specs": {
+        "battery": "30 hours",
+        "range": "10m"
+      },
+      "colors": ["Black", "White"],
+      "sizes": []
     },
     {
       "id": 3,
-      "name": "Smart Watch",
-      "price": 2499,
-      "imageUrl": "/images/3.jpg"
+      "name": "Comfort Crew Socks",
+      "price": 49,
+      "imageUrl": "/images/3.jpg",
+      "manufacturer": "Huang Textiles",
+      "material": "Organic Cotton",
+      "functionality": "Moisture-wicking, Breathable",
+      "style": "Crew",
+      "specs": {
+        "thickness": "Medium",
+        "seam": "Flat toe seam",
+        "length": "Crew length"
+      },
+      "colors": ["Black", "White", "Gray"],
+      "sizes": ["S", "M", "L"]
     }
   ]
 }
