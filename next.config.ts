@@ -1,25 +1,24 @@
+// next.config.ts（Next.js 16 纯兼容版，无无效配置）
 import type { NextConfig } from "next";
+import createNextIntlPlugin from 'next-intl/plugin';
+
+// 仅关联 next-intl 配置，无多余实验性配置
+const withNextIntl = createNextIntlPlugin('./next-intl.config.js');
 
 const nextConfig: NextConfig = {
-  // 关键1：必须准确写 `output: 'export'`（拼写错误是最常见原因）
+  // 静态导出核心配置（Next.js 16 完全支持）
   output: 'export',
-  // 适配 GitHub Pages 的路径（必填，和仓库名一致）
-  basePath: '/workspaces',
-  // 禁用冲突配置（旧版 target 会覆盖 output）
-  // target: 'server', // 若有这行，必须删掉！
-  reactStrictMode: true,
+  basePath: '',
+  assetPrefix: './',
+  reactStrictMode: false,
+  trailingSlash: true,
+  // 图片静态导出配置（必加）
   images: {
-    // 关键2：禁用 Image 组件的服务端优化（GitHub Pages 不支持，必加）
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'huangjinj.github.io',
-        port: '',
-        pathname: '/**',
-      },
-    ],
   },
+  // 仅保留 Next.js 16 支持的配置，删除所有 experimental
+  reactCompiler: false // React 19 兼容核心配置（Next.js 16 支持）
 };
 
-export default nextConfig;
+// 核心：用 withNextIntl 包装配置
+export default withNextIntl(nextConfig);

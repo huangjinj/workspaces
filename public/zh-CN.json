@@ -1,0 +1,80 @@
+{
+  "common": {
+    "companyIntro": {
+      "title": "我们打造优雅产品",
+      "description": "我们为全球用户设计并交付高质量的软件。"
+    },
+    "header": {
+      "siteTitle": "科技产品展示平台"
+    },
+    "footer": {
+      "copyright": "© 2025 产品展示平台. 版权所有.",
+      "note": "产品数据从服务器自动加载。",
+      "contact": {
+        "emailLabel": "电子邮件",
+        "email": "support@productshowcase.com",
+        "phoneLabel": "电话",
+        "phone": "+86 10 1234 5678",
+        "webChatLabel": "微信",
+        "webChatAlt": "微信联系二维码"
+      }
+    },
+    "product": {
+      "productTitle": "我们的产品"
+    }
+  },
+  "product": {
+    "priceLabel": "价格",
+    "buyButton": "立即购买"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "高性能笔记本电脑",
+      "price": 8999,
+      "imageUrl": "/images/1.jpg",
+      "manufacturer": "Vertex 科技",
+      "material": "铝合金",
+      "style": "简约",
+      "specs": {
+        "cpu": "8核 3.2GHz",
+        "ram": "16GB",
+        "storage": "512GB SSD"
+      },
+      "colors": ["太空灰", "银色"],
+      "sizes": ["13英寸", "15英寸"]
+    },
+    {
+      "id": 2,
+      "name": "无线蓝牙耳机",
+      "price": 699,
+      "imageUrl": "/images/2.jpg",
+      "manufacturer": "AudioPro",
+      "material": "塑料/皮革",
+      "functionality": "降噪",
+      "specs": {
+        "battery": "30 小时",
+        "range": "10m"
+      },
+      "colors": ["黑色", "白色"],
+      "sizes": []
+    },
+    {
+      "id": 3,
+      "name": "舒适中筒袜",
+      "price": 49,
+      "imageUrl": "/images/3.jpg",
+      "manufacturer": "黄氏纺织",
+      "material": "有机棉",
+      "functionality": "排汗、透气",
+      "style": "中筒",
+      "specs": {
+        "thickness": "中等",
+        "seam": "平缝脚趾",
+        "length": "中筒长度"
+      },
+      "colors": ["黑色", "白色", "灰色"],
+      "sizes": ["S", "M", "L"]
+    }
+  ]
+}

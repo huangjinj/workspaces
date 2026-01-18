@@ -1,9 +1,15 @@
+// components/CompanyIntro.tsx（v4+ 极简版）
 'use client';
 
 import React from 'react';
 import { useTranslations } from 'next-intl';
 
-const CompanyIntro: React.FC = () => {
+interface CompanyIntroProps {
+  locale: string; // 仅接收 locale，无需 messages
+}
+
+const CompanyIntro: React.FC<CompanyIntroProps> = ({ locale }) => {
+  // v4+ 自动从上层 Provider 获取 messages，无需手动传递
   const t = useTranslations('common');
 
   return (

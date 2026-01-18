@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d .next"
+    "deploy": "gh-pages -d out"
   },
   "dependencies": {
     "i18next": "^22.4.1",

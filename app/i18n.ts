@@ -10,6 +10,7 @@ i18n
   .init({
     supportedLngs: ['en-US', 'zh-CN'],
     fallbackLng: 'en-US',
+    debug: false, // 生产环境关闭调试
     ns: ['common', 'product'],
     defaultNS: 'common',
     detection: {
@@ -17,7 +18,7 @@ i18n
       caches: ['localStorage'],
     },
     backend: {
-      loadPath: '/locales/{{lng}}/{{ns}}.json',
+      loadPath: '/{{lng}}.json', // 对应 public/en-US.json、public/zh-CN.json
     },
     interpolation: { escapeValue: false },
   });

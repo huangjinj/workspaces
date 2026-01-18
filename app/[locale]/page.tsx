@@ -1,61 +1,31 @@
-'use client';
+// app/[locale]/page.tsx（解决 readonly 数组类型报错）
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
+import HomePageClient from './HomePageClient';
 
-import { useState } from 'react';
-import Image from 'next/image';
-import { useTranslations } from 'next-intl';
-import CompanyIntro from '../../components/CompanyIntro';
-import ProductList from '../../components/ProductList';
-import ContactOverlay from '../../components/ContactOverlay';
+// 显式类型声明
+interface HomePageProps {
+  params: {
+    locale: string;
+  };
+}
 
-export default function HomePage() {
-  // Products are initialized from server-side `messages/{locale}.json` via ClientIntlProvider.
-  // No client fetch is required by default.
-  const t = useTranslations('common');
-  const [showContact, setShowContact] = useState(false);
+// 核心修复：移除 as const，返回可变数组（Next.js 16 要求）
+export async function generateStaticParams() {
+  // 移除 as const → 从 readonly 数组变为普通可变数组
+  return [{ locale: 'en-US' }, { locale: 'zh-CN' }];
+}
 
-  return (
-    <div className="min-h-screen bg-gray-100">
-      <header className="bg-white shadow">
-        <div className="max-w-7xl mx-auto py-6 px-4">
-          <h1 className="text-3xl font-bold text-gray-900">{t('header.siteTitle')}</h1>
-        </div>
-      </header>
-      <main>
-        <CompanyIntro />
-        <ProductList />
-      </main>
-      <footer className="bg-gray-800 text-white py-8 mt-12">
-        <div className="max-w-6xl mx-auto text-center">
-          <p>{t('footer.copyright')}</p>
-          <p className="mt-2 text-gray-400">{t('footer.note')}</p>
+// 元数据生成
+export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const t = await getTranslations({ locale: params.locale, namespace: 'common' });
+  return {
+    title: t('header.siteTitle'),
+    description: t('footer.note')
+  };
+}
 
-          <div className="mt-4 space-y-2">
-            <div>
-              <a className="text-indigo-300 hover:text-indigo-100" href={`mailto:${t('footer.contact.email')}`}>
-                <strong>{t('footer.contact.emailLabel')}: </strong>{t('footer.contact.email')}
-              </a>
-            </div>
-            <div>
-              <a className="text-indigo-300 hover:text-indigo-100" href={`tel:${t('footer.contact.phone')}`}>
-                <strong>{t('footer.contact.phoneLabel')}: </strong>{t('footer.contact.phone')}
-              </a>
-            </div>
-            <div className="mt-3">
-              <button
-                onClick={() => setShowContact(true)}
-                className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-600 hover:bg-indigo-700 rounded"
-              >
-                <Image src="/images/weChat_Huang.jpg" alt={t('footer.contact.webChatAlt')} width={28} height={28} className="rounded" />
-                <span>{t('footer.contact.webChatLabel')}</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-        <ContactOverlay open={showContact} onClose={() => setShowContact(false)} />
-
-      </footer>
-    </div>
-  );
+// 页面组件
+export default async function Home({ params }: HomePageProps) {
+  return <HomePageClient locale={params.locale} />;
 }
